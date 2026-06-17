@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_offer_list" model="ir.ui.view">
+        <field name="name">rental.offer.list</field>
+        <field name="model">rental.offer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="offer_name"/>
+                <field name="equipment_id"/>
+                <field name="discount_percent"/>
+                <field name="valid_from"/>
+                <field name="valid_to"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_offer_form" model="ir.ui.view">
+        <field name="name">rental.offer.form</field>
+        <field name="model">rental.offer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Offer Information">
+                            <field name="offer_name" required="1" placeholder="e.g., Summer Sale"/>
+                            <field name="offer_description" required="1" placeholder="Describe the offer..."/>
+                            <field name="discount_percent" required="1"/>
+                        </group>
+                        <group string="Validity Period">
+                            <field name="valid_from" required="1"/>
+                            <field name="valid_to" required="1"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Equipment">
+                        <field name="equipment_id" required="1" options="{'no_create': True}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_rental_offer" model="ir.actions.act_window">
+        <field name="name">Special Offers</field>
+        <field name="res_model">rental.offer</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create special offers and discounts!
+            </p>
+            <p>
+                Add promotional offers with percentage discounts.
+                Set validity dates to control when offers are active.
+            </p>
+        </field>
+    </record>
+</odoo>

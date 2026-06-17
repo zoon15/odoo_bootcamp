@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rental_equipment,rental.equipment,model_rental_equipment,base.group_user,1,1,1,1
+access_rental_booking,rental.booking,model_rental_booking,base.group_user,1,1,1,1

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- LIST VIEW -->
+    <record id="view_equipment_list" model="ir.ui.view">
+        <field name="name">rental.equipment.list</field>
+        <field name="model">rental.equipment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="image" widget="image" width="60" height="60"/>
+                <field name="name"/>
+                <field name="age_limit"/>
+                <field name="price_per_hour"/>
+                <field name="available_quantity"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- KANBAN VIEW -->
+    <record id="view_equipment_kanban" model="ir.ui.view">
+        <field name="name">rental.equipment.kanban</field>
+        <field name="model">rental.equipment</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <field name="name"/>
+                <field name="image"/>
+                <field name="price_per_hour"/>
+                <field name="available_quantity"/>
+                <field name="age_limit"/>
+                
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <!-- Show image if exists -->
+                            <div class="o_kanban_image" t-if="record.image.raw_value">
+                                <img t-att-src="'/web/image?model=rental.equipment&amp;field=image&amp;id=' + record.id.raw_value" 
+                                     alt="Equipment Image"
+                                     class="o_image_64_cover"/>
+                            </div>
+                            <!-- Show placeholder if no image -->
+                            <div t-else="" class="o_kanban_image">
+                                <div class="o_image_64_cover bg-secondary d-flex align-items-center justify-content-center">
+                                    <span class="text-white">No Image</span>
+                                </div>
+                            </div>
+                            
+                            <div class="oe_kanban_details">
+                                <h4><field name="name"/></h4>
+                                <div>Age Limit: <field name="age_limit"/>+</div>
+                                <div>Price: $<field name="price_per_hour"/>/hour</div>
+                                <div>Available: <field name="available_quantity"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_equipment_form" model="ir.ui.view">
+        <field name="name">rental.equipment.form</field>
+        <field name="model">rental.equipment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title" style="text-align: center; margin-bottom: 20px;">
+                        <field name="image" 
+                               widget="image" 
+                               options="{'size': [200, 200]}"
+                               class="img-thumbnail"
+                               style="width: 200px; height: 200px; object-fit: cover;"/>
+                        <div class="text-muted small mt-1">Click to upload equipment image</div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" required="1" placeholder="Equipment Name"/>
+                            <field name="description" placeholder="Description"/>
+                        </group>
+                        <group>
+                            <field name="age_limit" required="1"/>
+                            <field name="price_per_hour" required="1"/>
+                            <field name="available_quantity"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_rental_equipment" model="ir.actions.act_window">
+        <field name="name">Rentals</field>
+        <field name="res_model">rental.equipment</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_watersports_root" name="Watersports Rental" sequence="10"/>
+    
+    <menuitem id="menu_rental_equipment" 
+              name="Rentals" 
+              parent="menu_watersports_root" 
+              action="action_rental_equipment" 
+              sequence="10"/>
+    
+    <menuitem id="menu_rental_bookings" 
+              name="Bookings" 
+              parent="menu_watersports_root" 
+              action="action_rental_booking" 
+              sequence="20"/>
+</odoo>
